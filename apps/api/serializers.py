@@ -1,7 +1,7 @@
 
 from rest_framework import serializers
 
-from apps.devices.models import ClientModel, DeviceModel, EventModel, InterfaceModel, SnapshotModel
+from apps.devices.models import ClientModel, DeviceModel, EventModel, InterfaceModel, SnapshotModel, SSIDModel
 
 
 class DeviceSerializer(serializers.ModelSerializer):
@@ -77,3 +77,11 @@ class CollectRequestSerializer(serializers.Serializer):
     """Collection request serializer."""
 
     device_id = serializers.IntegerField(min_value=1)
+
+
+class SSIDSerializer(serializers.ModelSerializer):
+    """SSID serializer."""
+
+    class Meta:
+        model = SSIDModel
+        fields = ["id", "device", "name", "vlan", "status", "notes"]
