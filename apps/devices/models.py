@@ -164,29 +164,3 @@ class EventModel(models.Model):
 
     def __str__(self) -> str:
         return f"{self.device.hostname} - {self.severity}"
-
-
-class SSIDModel(models.Model):
-    """Wireless SSID configured on a device."""
-    class StatusChoices(models.TextChoices):
-        ACTIVE = "active"
-        INACTIVE = "inactive"
-
-    device = models.ForeignKey(
-        DeviceModel, on_delete=models.CASCADE, related_name="ssids"
-    )
-    name = models.CharField(max_length=80)
-    vlan = models.IntegerField(default=0)
-    status = models.CharField(
-        max_length=20, choices=StatusChoices, default=StatusChoices.ACTIVE
-    )
-    notes = models.TextField(blank=True, default="")
-
-    class Meta:
-        ordering = ["name"]
-        unique_together = ("device", "name")
-        verbose_name = "SSID"
-        verbose_name_plural = "SSIDs"
-
-    def __str__(self) -> str:
-        return f"{self.device.hostname} / {self.name}"
